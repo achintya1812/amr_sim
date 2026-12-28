@@ -36,6 +36,7 @@ All ROS, Gazebo and colcon commands must run **inside the container**.
 - `ros-jazzy-ros2-control`, `ros-jazzy-ros2-controllers`, `ros-jazzy-gz-ros2-control`
 - `ros-jazzy-navigation2`, `ros-jazzy-nav2-bringup`, `ros-jazzy-slam-toolbox`
 - `ros-jazzy-teleop-twist-keyboard`, `ros-jazzy-cv-bridge`, `python3-opencv`, `mesa-utils`
+- `liburdfdom-tools` (`check_urdf`), `ros-jazzy-urdf-tutorial` (quick URDF viewing in RViz)
 
 ## Current status
 
@@ -60,7 +61,7 @@ Write the robot in xacro and view it in RViz. No Gazebo yet.
 - `base_footprint` is the root frame, at ground level
 - `camera_optical_link` is rotated so its z axis points forward
 
-Done when: `check_urdf` (from `liburdfdom-tools`) shows a valid tree, the wheels touch the ground and roll correctly in RViz, and the work is committed.
+Done when: `check_urdf` (from `liburdfdom-tools`; ROS also ships a copy) shows a valid tree, the wheels touch the ground and roll correctly in RViz, and the work is committed.
 
 ### [ ] Stage 2: movement
 
