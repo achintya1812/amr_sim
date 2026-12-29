@@ -1,3 +1,7 @@
 build/
 install/
 log/
+
+# Local notes
+/CLAUDE.md
+/STAGE1_PLAN.md
