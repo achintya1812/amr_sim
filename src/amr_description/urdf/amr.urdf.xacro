@@ -8,9 +8,45 @@
 <xacro:property name="wheel_radius" value="0.05"/>
 <xacro:property name="caster_radius" value="0.025"/>
 
+<xacro:property name="chassis_mass" value="3"/>
+<xacro:property name="wheel_mass" value="0.3"/>
+<xacro:property name="caster_mass" value="0.05"/>
+<xacro:property name="lidar_mass" value="0.15"/>
+<xacro:property name="camera_mass" value="0.05"/>
+
 <!-- chassis centre measured from base_footprint (ground) -->
 <xacro:property name="chassis_x" value="-0.075"/>
 <xacro:property name="chassis_z" value="0.09"/>
+
+<xacro:macro name="box_inertia" params="mass x y z *origin">
+    <inertial>
+        <xacro:insert_block name="origin"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${mass/12 * (y**2 + z**2)}" ixy="0" ixz="0"
+                 iyy="${mass/12 * (x**2 + z**2)}" iyz="0"
+                 izz="${mass/12 * (x**2 + y**2)}"/>
+    </inertial>
+</xacro:macro>
+
+<xacro:macro name="cylinder_inertia" params="mass radius length *origin">
+    <inertial>
+        <xacro:insert_block name="origin"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${mass/12 * (3*radius**2 + length**2)}" ixy="0" ixz="0"
+                 iyy="${mass/12 * (3*radius**2 + length**2)}" iyz="0"
+                 izz="${mass/2 * radius**2}"/>
+    </inertial>
+</xacro:macro>
+
+<xacro:macro name="sphere_inertia" params="mass radius *origin">
+    <inertial>
+        <xacro:insert_block name="origin"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${2/5 * mass * radius**2}" ixy="0" ixz="0"
+                 iyy="${2/5 * mass * radius**2}" iyz="0"
+                 izz="${2/5 * mass * radius**2}"/>
+    </inertial>
+</xacro:macro>
 
 <material name="blue">
     <color rgba="0.2 0.4 0.8 1.0"/>
@@ -31,6 +67,15 @@
         </geometry>
         <material name="blue"/>
     </visual>
+    <collision>
+        <origin xyz="${chassis_x} 0 ${chassis_z - wheel_radius}" rpy="0 0 0"/>
+        <geometry>
+            <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+        </geometry>
+    </collision>
+    <xacro:box_inertia mass="${chassis_mass}" x="${chassis_length}" y="${chassis_width}" z="${chassis_height}">
+        <origin xyz="${chassis_x} 0 ${chassis_z - wheel_radius}" rpy="0 0 0"/>
+    </xacro:box_inertia>
 </link>
 
 <link name="left_wheel_link">
@@ -41,6 +86,15 @@
         </geometry>
         <material name="black"/>
     </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+            <cylinder radius="${wheel_radius}" length="0.04"/>
+        </geometry>
+    </collision>
+    <xacro:cylinder_inertia mass="${wheel_mass}" radius="${wheel_radius}" length="0.04">
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+    </xacro:cylinder_inertia>
 </link>
 
 <link name="right_wheel_link">
@@ -51,6 +105,15 @@
         </geometry>
         <material name="black"/>
     </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+            <cylinder radius="${wheel_radius}" length="0.04"/>
+        </geometry>
+    </collision>
+    <xacro:cylinder_inertia mass="${wheel_mass}" radius="${wheel_radius}" length="0.04">
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+    </xacro:cylinder_inertia>
 </link>
 
 <link name="caster_link">
@@ -61,6 +124,15 @@
         </geometry>
         <material name="black"/>
     </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+            <sphere radius="${caster_radius}"/>
+        </geometry>
+    </collision>
+    <xacro:sphere_inertia mass="${caster_mass}" radius="${caster_radius}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:sphere_inertia>
 </link>
 
 <link name="lidar_link">
@@ -71,6 +143,15 @@
         </geometry>
         <material name="black"/>
     </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+            <cylinder radius="0.04" length="0.04"/>
+        </geometry>
+    </collision>
+    <xacro:cylinder_inertia mass="${lidar_mass}" radius="0.04" length="0.04">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:cylinder_inertia>
 </link>
 
 <link name="camera_link">
@@ -81,9 +162,17 @@
         </geometry>
         <material name="black"/>
     </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+            <box size="0.02 0.06 0.03"/>
+        </geometry>
+    </collision>
+    <xacro:box_inertia mass="${camera_mass}" x="0.02" y="0.06" z="0.03">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:box_inertia>
 </link>
 
-<!-- same point as camera_link, with image axes: x right, y down, z forward -->
 <link name="camera_optical_link"/>
 
 <joint name="base_joint" type="fixed">
