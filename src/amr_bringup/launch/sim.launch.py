@@ -37,5 +37,13 @@ def generate_launch_description():
             package="ros_gz_bridge", 
             executable="parameter_bridge",
             arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"]  
+        ), 
+
+        Node(
+            package="controller_manager",
+            executable="spawner",
+            arguments=["joint_state_broadcaster", "diff_drive_base_controller", 
+                       "--controller-ros-args", "-r /diff_drive_base_controller/cmd_vel:=/cmd_vel", 
+                       "--controller-ros-args", "-r /diff_drive_base_controller/odom:=/odom"],
         )
     ])
