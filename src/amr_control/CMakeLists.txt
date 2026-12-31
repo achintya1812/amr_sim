@@ -27,7 +27,10 @@ ament_target_dependencies(
   "tf2_geometry_msgs"
 )
 
-install(TARGETS square_driver
+add_executable(square_odom src/square_odom.cpp)
+ament_target_dependencies(square_odom rclcpp geometry_msgs nav_msgs tf2 tf2_geometry_msgs)
+
+install(TARGETS square_driver square_odom
   DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)

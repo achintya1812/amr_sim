@@ -3,7 +3,7 @@
 <package format="3">
   <name>amr_control</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Control for the AMR</description>
   <maintainer email="achintyamathur18@gmail.com">acm1812</maintainer>
   <license>Apache-2.0</license>
 
